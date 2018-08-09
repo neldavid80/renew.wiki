@@ -18,11 +18,14 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
             // Cargue el objeto PersonProperties
             clientContext.load(personProperties);
 			
-			var date = new Date();
-			date.setDate(date.getDate() + 1);
+			var d = new Date();
+			d.setDate(d.getDate() + 1);
+			var e = new Date();
+			var resultde =  (d.getDate() - e.getDate());
+											
+			if (resultde > 0){
 			
-						
-			if (date.getDate() > 1){
+			if (d.getDate() > resultde){
 				
 			//envíe la solicitud.
 			clientContext.executeQueryAsync(onRequestSuccess, onRequestFail);
@@ -37,7 +40,9 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
 				// Crear el id para llamarlo en el Div
 				document.getElementById("UserProfileoff").innerHTML = "Me encuentro en: " + messageTextOffice;
 				document.getElementById("UserProfilenom").innerHTML = messageTextNombre;
-				document.getElementById("Fechadate").innerHTML = date.getDate();				
+				document.getElementById("Fechadate1").innerHTML = "El dia siguiente es: " + d.getDate();
+				document.getElementById("Fechadate2").innerHTML = "El dia de hoy es: " + e.getDate();
+				document.getElementById("Fechadate3").innerHTML = "La diferencia es: " + resultde;				
             }
 
             // Esta función se ejecuta si la llamada executeQueryAsync falla.
@@ -47,17 +52,18 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
                 document.getElementById("UserProfilenom").innerHTML = "Intentalo mas tarde ha habido un iconveniente por nuestro lado";
             }
 		    $.toast({
-		    heading: '<a><div id="UserProfilenom"></div></a><a><div id="Fechadate"></div></a>',
+		    heading: '<a><div id="UserProfilenom"></div></a><a><div id="Fechadate1"></div></a><a><div id="Fechadate2"></div></a><a><div id="Fechadate3"></div></a>',
 		    text: '<a><div id="UserProfileoff"></div></a>',
 		    showHideTransition: 'slide',
 		    position: 'mid-center',
 		    bgColor: '#C11731',
 		    hideAfter: 8000
 			})				
+			}	
 			}
-		else {
-		alert('No debe informar nada');
-	}			
+			else {
+			alert('No debe informar nada');
+			}		   			
    });
 });
 </script>
