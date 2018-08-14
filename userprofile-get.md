@@ -22,27 +22,39 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
 			clientContext.executeQueryAsync(onRequestOk, onRequestError);
 			
 			function onRequestOk() {
-
+			
 			// Se crean las variables para obtener una propiedad directamente del objeto PersonProperties del Servicio de Sincorinzaciòn de perfiles de usuarios de Sharepoint que sincroniza con el Directorio Activo. Para más propiedades ir a https://msdn.microsoft.com/en-us/library/office/jj679700.aspx
 			var messageTextCumple = personProperties.get_userProfileProperties()['SPS-Birthday'];
 			// Crear el id para llamarlo en el Div
-			//document.getElementById("Cumple").innerHTML = "Mi cumple es: " + messageTextCumple;	
-				
+			
+			//Funcion daysBetween 
+			function daysBetween(date1, date2){   if (date1.indexOf("-") != -1) { date1 = date1.split("-"); } else if (date1.indexOf("/") != -1) { date1 = date1.split("/"); } else { return 0; }   if (date2.indexOf("-") != -1) { date2 = date2.split("-"); } else if (date2.indexOf("/") != -1) { date2 = date2.split("/"); } else { return 0; }   if (parseInt(date1[0], 10) >= 1000) {       var sDate = new Date(date1[0]+"/"+date1[1]+"/"+date1[2]);   } else if (parseInt(date1[2], 10) >= 1000) {       var sDate = new Date(date1[2]+"/"+date1[1]+"/"+date1[0]);   } else {       return 0;   }   if (parseInt(date2[0], 10) >= 1000) {       var eDate = new Date(date2[0]+"/"+date2[1]+"/"+date2[2]);   } else if (parseInt(date2[2], 10) >= 1000) {       var eDate = new Date(date2[2]+"/"+date2[1]+"/"+date2[0]);   } else {       return 0;   }   var one_day = 1000*60*60*24;   var daysApart = Math.abs(Math.ceil((sDate.getTime()-eDate.getTime())/one_day));   return daysApart;}
+					
 			// Se realiza la creación de la variable d que corresponde al campo que se asignara la ultima fecha en que el usuario cambio en formato de dias 
-			var d = new Date(messageTextCumple);
+			var d = new Date();
 			// Sobre la la variable d se agregan la cantidad de dias
-			d.setDate(d.getDate() + 6);
+			d.setDate(d.getDate() + 20);
+			var f1dd = d.getDate();
+			var f1mm = d.getMonth()+1; 
+			var f1yyyy = d.getFullYear();
+			
+			// Se define la fecha1			
+			fecha1 = f1dd + '-' + f1mm + '-' + f1yyyy;
+			
 			// Se realiza la creación de la varibale e que corresponde al dia actual
 			var e = new Date();
-			// se realiza la operación arimetica de restar para identificar la diferencia de dias entre la variable d y e
-			var resultde =  (d.getDate() - e.getDate());
-											
-			// Se realiza la validación para evaluar la condición 
+			var f2dd = e.getDate();
+			var f2mm = e.getMonth()+1; 
+			var f2yyyy = e.getFullYear();
 			
-			if (resultde > 0 && resultde <= 1){
-			
-			if (d.getDate() > resultde){
-				
+			// Se define la fecha2
+			fecha2 = f2dd + '-' + f2mm + '-' + f2yyyy;
+						
+			// se realiza el llamdo a la funcion daysBetween para identificar la diferencia en dias entre la fecha1 y fecha2
+			var resultde =  daysBetween(fecha1, fecha2);											
+			// Se realiza la validación para evaluar la condición 			
+			if (resultde > 0 && resultde <= 10){
+						
 			//Se envíe la solicitud.
 			clientContext.executeQueryAsync(onRequestSuccess, onRequestFail);
 
@@ -55,7 +67,7 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
 				// Crear el id para llamarlo en el Div
 				document.getElementById("UserProfileoff").innerHTML = "Me encuentro en: " + messageTextOffice;
 				document.getElementById("UserProfilenom").innerHTML = messageTextNombre;
-				document.getElementById("Fechadate1").innerHTML = "El dia siguiente es: " + d.getDate();
+				document.getElementById("Fechadate1").innerHTML = "El dia futuro es: " + d.getDate();
 				document.getElementById("Fechadate2").innerHTML = "El dia de hoy es: " + e.getDate();
 				document.getElementById("Fechadate3").innerHTML = "La diferencia es: " + resultde;
 				document.getElementById("Cumple").innerHTML = "Mi cumple es: " + messageTextCumple;
@@ -75,8 +87,7 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
 		    position: 'mid-center',
 		    bgColor: '#C11731',
 		    hideAfter: 8000
-			})				
-			}	
+			})	
 			}
 			else {
 			alert(resultde);
