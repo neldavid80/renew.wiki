@@ -57,7 +57,8 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
 				document.getElementById("UserProfilenom").innerHTML = messageTextNombre;
 				document.getElementById("Fechadate1").innerHTML = "El dia siguiente es: " + d.getDate();
 				document.getElementById("Fechadate2").innerHTML = "El dia de hoy es: " + e.getDate();
-				document.getElementById("Fechadate3").innerHTML = "La diferencia es: " + resultde;				
+				document.getElementById("Fechadate3").innerHTML = "La diferencia es: " + resultde;
+				document.getElementById("Cumple").innerHTML = "Mi cumple es: " + messageTextCumple;
             }
 
             // Esta función se ejecuta si la llamada executeQueryAsync falla.
@@ -68,7 +69,7 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
             }
 		    // Se realiza el llamado a la función para mostrar la información en pantalla 
 			$.toast({
-		    heading: '<a><div id="UserProfilenom"></div></a><a><div id="Fechadate1"></div></a><a><div id="Fechadate2"></div></a><a><div id="Fechadate3"></div></a>',
+		    heading: '<a><div id="UserProfilenom"></div></a><a><div id="Fechadate1"></div></a><a><div id="Fechadate2"></div></a><a><div id="Fechadate3"></div></a><a><div id="Cumple"></div></a>',
 		    text: '<a><div id="UserProfileoff"></div></a>',
 		    showHideTransition: 'slide',
 		    position: 'mid-center',
@@ -79,17 +80,13 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
 			}
 			else {
 			alert(resultde);
-			}	
-								
+			}									
             }
-
             // Esta función se ejecuta si la llamada executeQueryAsync falla.
                 function onRequestError(sender, args) {
                 // document.getElementById("UserProfile").innerHTML = (args.get_message());
                 document.getElementById("UserProfileoff").innerHTML = "Intentalo mas tarde ha habido un iconveniente por nuestro lado";
-            }			
-			
-	   			
+            }				
    });
 });
 </script>
