@@ -11,32 +11,47 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
             var clientContext = new SP.ClientContext.get_current();
             var peopleManager = new SP.UserProfiles.PeopleManager(clientContext);
 
-            // Obtener las propiedades de usuario.
-            // Para obtener el objeto PersonProperties para el usuario actual, use el getMyProperties method.
+            // Obtener las propiedades de usuario del Servicio de Sincorinzaciòn de perfiles de usuarios de Sharepoint que sincroniza con el Directorio Activo.
+            // Se declara el objeto PersonProperties para el usuario actual, use el getMyProperties method.
             personProperties = peopleManager.getMyProperties();
 
-            // Cargue el objeto PersonProperties
+            // Cargue del objeto PersonProperties
             clientContext.load(personProperties);
 			
-			var d = new Date();
-			d.setDate(d.getDate() + 1);
+			//Se envíe la solicitud.
+			clientContext.executeQueryAsync(onRequestOk, onRequestError);
+			
+			function onRequestOk() {
+
+			// Se crean las variables para obtener una propiedad directamente del objeto PersonProperties del Servicio de Sincorinzaciòn de perfiles de usuarios de Sharepoint que sincroniza con el Directorio Activo. Para más propiedades ir a https://msdn.microsoft.com/en-us/library/office/jj679700.aspx
+			var messageTextCumple = personProperties.get_userProfileProperties()['SPS-Birthday'];
+			// Crear el id para llamarlo en el Div
+			//document.getElementById("Cumple").innerHTML = "Mi cumple es: " + messageTextCumple;	
+				
+			// Se realiza la creación de la variable d que corresponde al campo que se asignara la ultima fecha en que el usuario cambio en formato de dias 
+			var d = new Date(messageTextCumple);
+			// Sobre la la variable d se agregan la cantidad de dias
+			d.setDate(d.getDate() + 6);
+			// Se realiza la creación de la varibale e que corresponde al dia actual
 			var e = new Date();
+			// se realiza la operación arimetica de restar para identificar la diferencia de dias entre la variable d y e
 			var resultde =  (d.getDate() - e.getDate());
 											
-			if (resultde > 0){
+			// Se realiza la validación para evaluar la condición 
+			
+			if (resultde > 0 && resultde <= 1){
 			
 			if (d.getDate() > resultde){
 				
-			//envíe la solicitud.
+			//Se envíe la solicitud.
 			clientContext.executeQueryAsync(onRequestSuccess, onRequestFail);
 
             // Esta función se ejecuta si la llamada a executeQueryAsync tiene éxito.
             function onRequestSuccess() {
 
-                // Obtener una propiedad directamente del objeto PersonProperties. Para más propiedades ir a https://msdn.microsoft.com/en-us/library/office/jj679700.aspx
-                var messageTextOffice = personProperties.get_userProfileProperties()['Office'];
-                var messageTextNombre = personProperties.get_userProfileProperties()['PreferredName'];
-
+				// Se crean las variables para obtener una propiedad directamente del objeto PersonProperties del Servicio de Sincorinzaciòn de perfiles de usuarios de Sharepoint que sincroniza con el Directorio Activo. Para más propiedades ir a https://msdn.microsoft.com/en-us/library/office/jj679700.aspx
+				var messageTextOffice = personProperties.get_userProfileProperties()['Office'];
+				var messageTextNombre = personProperties.get_userProfileProperties()['PreferredName'];
 				// Crear el id para llamarlo en el Div
 				document.getElementById("UserProfileoff").innerHTML = "Me encuentro en: " + messageTextOffice;
 				document.getElementById("UserProfilenom").innerHTML = messageTextNombre;
@@ -51,7 +66,8 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
                 document.getElementById("UserProfileoff").innerHTML = "Intentalo mas tarde ha habido un iconveniente por nuestro lado";
                 document.getElementById("UserProfilenom").innerHTML = "Intentalo mas tarde ha habido un iconveniente por nuestro lado";
             }
-		    $.toast({
+		    // Se realiza el llamado a la función para mostrar la información en pantalla 
+			$.toast({
 		    heading: '<a><div id="UserProfilenom"></div></a><a><div id="Fechadate1"></div></a><a><div id="Fechadate2"></div></a><a><div id="Fechadate3"></div></a>',
 		    text: '<a><div id="UserProfileoff"></div></a>',
 		    showHideTransition: 'slide',
@@ -62,8 +78,18 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
 			}	
 			}
 			else {
-			alert('No debe informar nada');
-			}		   			
+			alert(resultde);
+			}	
+								
+            }
+
+            // Esta función se ejecuta si la llamada executeQueryAsync falla.
+                function onRequestError(sender, args) {
+                // document.getElementById("UserProfile").innerHTML = (args.get_message());
+                document.getElementById("UserProfileoff").innerHTML = "Intentalo mas tarde ha habido un iconveniente por nuestro lado";
+            }			
+			
+	   			
    });
 });
 </script>
