@@ -31,7 +31,8 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
 			function daysBetween(date1, date2){   if (date1.indexOf("-") != -1) { date1 = date1.split("-"); } else if (date1.indexOf("/") != -1) { date1 = date1.split("/"); } else { return 0; }   if (date2.indexOf("-") != -1) { date2 = date2.split("-"); } else if (date2.indexOf("/") != -1) { date2 = date2.split("/"); } else { return 0; }   if (parseInt(date1[0], 10) >= 1000) {       var sDate = new Date(date1[0]+"/"+date1[1]+"/"+date1[2]);   } else if (parseInt(date1[2], 10) >= 1000) {       var sDate = new Date(date1[2]+"/"+date1[1]+"/"+date1[0]);   } else {       return 0;   }   if (parseInt(date2[0], 10) >= 1000) {       var eDate = new Date(date2[0]+"/"+date2[1]+"/"+date2[2]);   } else if (parseInt(date2[2], 10) >= 1000) {       var eDate = new Date(date2[2]+"/"+date2[1]+"/"+date2[0]);   } else {       return 0;   }   var one_day = 1000*60*60*24;   var daysApart = Math.abs(Math.ceil((sDate.getTime()-eDate.getTime())/one_day));   return daysApart;}
 					
 			// Se realiza la creación de la variable d que corresponde al campo que se asignara la ultima fecha en que el usuario cambio en formato de dias 
-			var d = new Date();
+			//var d = new Date(messageTextCumple);
+			var d = new Date(1534285682818);
 			// Sobre la la variable d se agregan la cantidad de dias
 			d.setDate(d.getDate() + 20);
 			var f1dd = d.getDate();
@@ -53,7 +54,7 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
 			// se realiza el llamdo a la funcion daysBetween para identificar la diferencia en dias entre la fecha1 y fecha2
 			var resultde =  daysBetween(fecha1, fecha2);											
 			// Se realiza la validación para evaluar la condición 			
-			if (resultde > 0 && resultde <= 10){
+			if (resultde > 0 && resultde <= 20){
 						
 			//Se envíe la solicitud.
 			clientContext.executeQueryAsync(onRequestSuccess, onRequestFail);
