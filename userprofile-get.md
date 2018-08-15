@@ -24,7 +24,8 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
 			function onRequestOk() {
 			
 			// Se crean las variables para obtener una propiedad directamente del objeto PersonProperties del Servicio de Sincorinzaciòn de perfiles de usuarios de Sharepoint que sincroniza con el Directorio Activo. Para más propiedades ir a https://msdn.microsoft.com/en-us/library/office/jj679700.aspx
-			var messageTextCumple = personProperties.get_userProfileProperties()['SPS-Birthday'];
+			var messageTextCumpleUP = personProperties.get_userProfileProperties()['SPS-Birthday'];
+			var messageTextCumple = personProperties.get_userProfileProperties()['pwdLastSet'];
 			// Crear el id para llamarlo en el Div
 			
 			//Funcion daysBetween 
@@ -33,6 +34,7 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
 			// Se realiza la creación de la variable d que corresponde al campo que se asignara la ultima fecha en que el usuario cambio en formato de dias 
 			//var d = new Date(messageTextCumple);
 			var d = new Date(1534285682818);
+			var p = messageTextCumple;
 			// Sobre la la variable d se agregan la cantidad de dias
 			d.setDate(d.getDate() + 20);
 			var f1dd = d.getDate();
@@ -67,24 +69,24 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
 				var messageTextNombre = personProperties.get_userProfileProperties()['PreferredName'];
 				// Crear el id para llamarlo en el Div
 				//document.getElementById("UserProfileoff").innerHTML = "Me encuentro en: " + messageTextOffice;
-				//document.getElementById("Fechadate1").innerHTML = "El dia futuro es: " + d.getDate();
-				//document.getElementById("Fechadate2").innerHTML = "El dia de hoy es: " + e.getDate();
-				//document.getElementById("Cumple").innerHTML = "Mi cumple es: " + messageTextCumple;
+				document.getElementById("Fechadate1").innerHTML = "Cambiar antes del: " + fecha1;
+				document.getElementById("Fechadate2").innerHTML = "El dia de hoy es: " + fecha2;
+				document.getElementById("Cumple").innerHTML = "Mi cumple es: " + messageTextCumpleUP;
 				document.getElementById("UserProfilenom").innerHTML = "Se recomienda cambiar la contrase&ntilde;a";
 				document.getElementById("Fechadate3").innerHTML = messageTextNombre + " la contrase&ntilde;a expirar&aacute; en: " + resultde + " d&iacute;as.";
 				document.getElementById("mensaje").innerHTML = "Para cambiar la contrase&ntilde;a, presione Ctrl+Alt+Supr y luego haz clic en &quot;Cambiar una contrase&ntilde;a&quot;.";
+				document.getElementById("pwd").innerHTML = p;
             }
 
             // Esta función se ejecuta si la llamada executeQueryAsync falla.
                 function onRequestFail(sender, args) {
-                // document.getElementById("UserProfile").innerHTML = (args.get_message());
-                //document.getElementById("UserProfileoff").innerHTML = "Intentalo mas tarde ha habido un iconveniente por nuestro lado";
-                document.getElementById("UserProfilenom").innerHTML = "Intentalo mas tarde ha habido un iconveniente por nuestro lado";
+                 document.getElementById("UserProfilenom").innerHTML = (args.get_message());               
+                //document.getElementById("UserProfilenom").innerHTML = "Intentalo mas tarde ha habido un iconveniente por nuestro lado";
             }
 		    // Se realiza el llamado a la función para mostrar la información en pantalla 
 			$.toast({
 		    heading: '<a><div id="UserProfilenom"></div></a>',
-		    text: '<a><div id="Fechadate3"></div></a><a><div id="mensaje"></div></a>',
+		    text: '<a><div id="Fechadate3"></div></a><a><div id="mensaje"></div></a><a><div id="Fechadate1"></div></a><a><div id="Fechadate2"></div></a><a><div id="Cumple"></div></a><a><div id="pwd"></div></a>',
 		    showHideTransition: 'slide',
 		    position: 'mid-center',
 		    bgColor: '#C11731',
@@ -97,8 +99,8 @@ SP.SOD.executeFunc('SP.js', 'SP.ClientContext', function() {
             }
             // Esta función se ejecuta si la llamada executeQueryAsync falla.
                 function onRequestError(sender, args) {
-                // document.getElementById("UserProfile").innerHTML = (args.get_message());
-                document.getElementById("UserProfilenom").innerHTML = "Intentalo mas tarde ha habido un iconveniente por nuestro lado";
+                document.getElementById("UserProfilenom").innerHTML = (args.get_message());
+                //document.getElementById("UserProfilenom").innerHTML = "Intentalo mas tarde ha habido un iconveniente por nuestro lado";
             }				
    });
 });
