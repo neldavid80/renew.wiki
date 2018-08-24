@@ -1,0 +1,1 @@
+http://telecomunicaciones-peru.blogspot.com/2016/07/omv-operadores-moviles-virtuales-en.html
